@@ -1,0 +1,363 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * :root defines the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-demo: var(--demo);
+  --color-demo-foreground: var(--demo-foreground);
+  --color-emerald: var(--emerald);
+  --color-route: var(--route);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-accent: var(--hero-accent);
+  --color-plate: var(--plate);
+  --color-plate-band: var(--plate-band);
+  --color-glow: var(--glow);
+  --color-field: var(--field);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
+  --color-chip-border: var(--chip-border);
+  --color-bubble: var(--bubble);
+  --color-bubble-user: var(--bubble-user);
+  --color-bubble-user-foreground: var(--bubble-user-foreground);
+  --shadow-chip: var(--shadow-chip);
+  --shadow-panel: var(--shadow-panel);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Bilval palette — one set of shared tokens for every page.
+ *   Warm ivory   #F6F5F0  page background
+ *   White        #FFFFFF  cards and the search input
+ *   Deep forest  #173D30  navigation, footer, user bubbles
+ *   Forest green #246348  primary buttons, selected chips (white text)
+ *   Charcoal     #202923  main text
+ *   Grey-green   #56645C  secondary text
+ *   Pale sage    #E8EFE7  AI bubbles and demo badges (deep-forest text)
+ *   Medium sage  #79A58C  animated routes (canvas copies this value)
+ *   Emerald      #45B889  input glow and small interactive accents
+ * Mostly ivory and white; forest green for structure and actions; emerald only
+ * for small accents. `.surface-light` marks white cards and sets their
+ * background token to white.
+ */
+:root {
+  --radius: 0.5rem;
+  --ivory: oklch(0.97 0.007 97.4); /* #F6F5F0 */
+  --white: oklch(1 0 0); /* #FFFFFF */
+  --deep-forest: oklch(0.328 0.05 168.1); /* #173D30 */
+  --forest: oklch(0.451 0.079 162.1); /* #246348 */
+  --charcoal: oklch(0.27 0.017 155.9); /* #202923 */
+  --grey-green: oklch(0.489 0.021 160.5); /* #56645C */
+  --sage: oklch(0.945 0.013 141.8); /* #E8EFE7 */
+  --route: oklch(0.683 0.06 159.4); /* #79A58C */
+  --emerald: oklch(0.705 0.125 162.9); /* #45B889 */
+  --soft-grey: oklch(0.892 0.014 145.5); /* #D6DED6 card borders */
+  --sage-edge: oklch(0.634 0.054 159.7); /* #6E957F chip borders, 3.3:1 on white */
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: var(--white);
+  --card-foreground: var(--charcoal);
+  --popover: var(--white);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--forest);
+  --primary-foreground: var(--white);
+  --secondary: oklch(0.966 0.008 139.4); /* #F1F5F0 quiet sage panel */
+  --secondary-foreground: var(--charcoal);
+  --muted: oklch(0.955 0.011 141.3); /* #ECF2EB disabled fill */
+  --muted-foreground: var(--grey-green);
+  --accent: var(--sage);
+  --accent-foreground: var(--charcoal);
+  --warning: oklch(0.647 0.117 75.5); /* #B7832F muted ochre: limitations, unchecked candidates */
+  --warning-foreground: oklch(0.254 0.029 79.6); /* #2A2112 */
+  --demo: var(--sage);
+  --demo-foreground: var(--deep-forest);
+  --destructive: oklch(0.5 0.182 29.5); /* #B42318 */
+  --destructive-foreground: var(--white);
+  --border: var(--soft-grey);
+  --input: oklch(0.661 0.018 156.7); /* #8A968E control edges, 3:1 on white */
+  --ring: var(--forest);
+  --glow: var(--emerald);
+  --chart-1: var(--forest);
+  --chart-2: var(--emerald);
+  --chart-3: var(--route);
+  --chart-4: var(--warning);
+  --chart-5: var(--grey-green);
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--forest);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--sage);
+  --sidebar-accent-foreground: var(--charcoal);
+  --sidebar-border: var(--soft-grey);
+  --sidebar-ring: var(--forest);
+
+  --hero: var(--deep-forest);
+  --hero-foreground: var(--ivory);
+  --hero-muted: oklch(0.877 0.027 155.9); /* #C9DCCF */
+  --hero-accent: var(--emerald);
+  --plate: var(--white);
+  --plate-band: var(--deep-forest);
+  --field: var(--white);
+  --chip: var(--white);
+  --chip-border: var(--sage-edge);
+  --chip-hover: var(--sage);
+  --bubble: var(--sage);
+  --bubble-user: var(--deep-forest);
+  --bubble-user-foreground: var(--white);
+  --shadow-chip: 0 1px 2px oklch(0.27 0.017 155.9 / 10%);
+  --shadow-card: 0 1px 2px oklch(0.27 0.017 155.9 / 6%), 0 8px 20px -14px oklch(0.27 0.017 155.9 / 22%);
+  --shadow-card-hover: 0 2px 4px oklch(0.27 0.017 155.9 / 8%), 0 16px 32px -16px oklch(0.27 0.017 155.9 / 28%);
+  --shadow-panel: 0 1px 2px oklch(0.27 0.017 155.9 / 5%), 0 18px 40px -24px oklch(0.27 0.017 155.9 / 28%);
+}
+
+/* White cards and panels on the ivory page. */
+.surface-light {
+  --background: var(--white);
+  color: var(--foreground);
+}
+
+/* Every page: keep the normal arrow over text; only typing fields show the text
+   cursor, and links/buttons keep their pointer. */
+body {
+  cursor: default;
+}
+textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  cursor: text;
+}
+a[href],
+button:not(:disabled),
+[role="button"],
+[role="combobox"],
+[role="option"],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-card-in {
+  animation: card-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Solid panels ---------- */
+
+@utility surface-panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
+/* ---------- Illuminated message input ---------- */
+@property --sweep-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* Idle: thin grey-green edge. The glow always sits outside the white field. */
+.glow-field {
+  position: relative;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--field);
+  box-shadow: 0 0 0 1px var(--input);
+  transition: box-shadow 0.35s ease;
+}
+/* Focus: a crisp forest edge plus a soft emerald glow that grows a little with
+   the amount typed (--glow-level 0..1), capped so it never gets harsh. */
+.glow-field:focus-within {
+  box-shadow:
+    0 0 0 2px var(--forest),
+    0 0 0 calc(4px + var(--glow-level, 0) * 2px)
+      color-mix(in oklab, var(--emerald) calc(22% + var(--glow-level, 0) * 10%), transparent),
+    0 0 calc(20px + var(--glow-level, 0) * 10px) calc(3px + var(--glow-level, 0) * 3px)
+      color-mix(in oklab, var(--emerald) calc(28% + var(--glow-level, 0) * 14%), transparent);
+}
+/* Submission: a brief, brighter glow plus one sweep around the border. */
+.glow-field[data-state="flash"] {
+  box-shadow:
+    0 0 0 2px var(--forest),
+    0 0 0 6px color-mix(in oklab, var(--emerald) 34%, transparent),
+    0 0 30px 7px color-mix(in oklab, var(--emerald) 48%, transparent);
+  transition-duration: 0.12s;
+}
+.glow-field::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--sweep-angle),
+    transparent 0deg 250deg,
+    color-mix(in oklab, var(--emerald) 70%, white) 320deg,
+    white 342deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.glow-field[data-state="flash"]::before {
+  animation: border-sweep 0.75s ease-out forwards;
+}
+@keyframes border-sweep {
+  0% {
+    --sweep-angle: 0deg;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    --sweep-angle: 360deg;
+    opacity: 0;
+  }
+}
+/* Waiting: a slow border pulse, stopped as soon as a reply or error arrives. */
+.glow-field[data-state="pending"] {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1.5px color-mix(in oklab, var(--forest) 70%, transparent),
+      0 0 10px 0 color-mix(in oklab, var(--emerald) 14%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--forest),
+      0 0 24px 4px color-mix(in oklab, var(--emerald) 34%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-field {
+    transition: none;
+  }
+  .glow-field[data-state="flash"]::before {
+    animation: none;
+  }
+  .glow-field[data-state="pending"] {
+    animation: none;
+    box-shadow:
+      0 0 0 2px var(--forest),
+      0 0 18px 3px color-mix(in oklab, var(--emerald) 28%, transparent);
+  }
+}
+
+/* New messages fade up a few pixels (transform only — no layout shift). */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-msg-in {
+  animation: msg-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+

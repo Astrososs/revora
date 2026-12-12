@@ -1,0 +1,5 @@
+@import "tailwindcss";
+:root { color-scheme: light; }
+body { background: #f7f8f5; color: #172e28; font-family: Arial, Helvetica, sans-serif; }
+button, input, select, a { outline-offset: 4px; }
+input, select { background: white; border: 1px solid #b9c7bf; border-radius: 8px; padding: 10px 12px; width: 100%; color: #172e28; }
