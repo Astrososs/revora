@@ -9,3 +9,4 @@ dist/
 *.tsbuildinfo
 .runtime/
 .wrangler/
+/backend/AGENTS.md

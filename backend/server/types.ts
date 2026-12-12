@@ -51,11 +51,11 @@ export interface Car {
   /** Absent in snapshots built before dealer locations were resolved; treated as null. */
   dealer_location?: DealerLocation | null;
   evidence: Record<string, Evidence>;
-  /** Expanded inventory only; absent means the frozen Riddermark snapshot. */
+  /** Optional source identifier. */
   source?: string;
   /** "incl_vat" or "margin_scheme" when price_type is "fixed"; never an excluding-VAT price. */
   price_vat?: string | null;
-  /** A mandatory fee the buyer pays on top of price_sek (Kvdbil's förmedlingsavgift); budgets include it. */
+  /** A mandatory fee the buyer pays on top of price_sek; budgets include it. */
   buyer_fee_sek?: number | null;
   /** Possible cross-source duplicates, flagged and never merged. */
   possible_duplicates?: {id: string; reason: string}[];
